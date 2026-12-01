@@ -23,10 +23,10 @@ export function VisionMissionSection() {
               <h3>Our Mission</h3>
             </div>
             <p>
-              UNBOXED is a youth-led platform that explores the gender stereotypes and expectations that can shape the choices, confidence and opportunities of young people. Through our podcast, we invite women from different fields to share their experiences, challenges and journeys of going beyond expectations placed on them.
+              UNBOXED is a youth-led platform that explores the gender stereotypes and expectations that can shape the choices, confidence and opportunities of young people. Through our podcast, we invite people from different fields to share their experiences, challenges and journeys of going beyond expectations placed on them.
             </p>
             <p>
-              Alongside these conversations, we share women&apos;s stories, youth perspectives and educational resources to help young people recognise stereotypes, question them and feel confident in choosing their own paths.
+              Alongside these conversations, we share people&apos;s stories, youth perspectives and educational resources to help young people recognise stereotypes, question them and feel confident in choosing their own paths.
             </p>
           </article>
 
@@ -41,7 +41,7 @@ export function VisionMissionSection() {
               A generation of young people who are not limited by stereotypes about what girls or boys are &apos;supposed&apos; to do, look like, feel or become.
             </p>
             <p>
-              We want UNBOXED to be a space where women&apos;s experiences are heard, different perspectives are welcomed, and young people are encouraged to think independently and challenge assumptions, to question the box, step beyond it and define themselves on their own terms.
+              We want UNBOXED to be a space where people&apos;s experiences are heard, different perspectives are welcomed, and young people are encouraged to think independently and challenge assumptions, to question the box, step beyond it and define themselves on their own terms.
             </p>
           </article>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { INITIAL_TEEN_VOICES, type TeenVoice, type WomanProfile } from "@/data/unboxed";
+import { INITIAL_TEEN_VOICES, type PersonProfile, type TeenVoice } from "@/data/unboxed";
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
 import { IntroSection } from "./IntroSection";
@@ -10,18 +10,15 @@ import { BreakingTheBoxSection } from "./BreakingTheBoxSection";
 import { PodcastSection } from "./PodcastSection";
 import { WorkbookSection } from "./WorkbookSection";
 import { CommunitySection } from "./CommunitySection";
-import { GetInvolvedBanner } from "./GetInvolvedBanner";
 import { Footer } from "./Footer";
 import { StoryModal } from "./StoryModal";
 import { TeenVoiceModal } from "./TeenVoiceModal";
-import { InvolvedDrawer } from "./InvolvedDrawer";
 
 const STORAGE_KEY = "unboxed_teen_voices_v1";
 
 export function UnboxedApp() {
-  const [activeStory, setActiveStory] = useState<WomanProfile | null>(null);
+  const [activeStory, setActiveStory] = useState<PersonProfile | null>(null);
   const [teenModalOpen, setTeenModalOpen] = useState(false);
-  const [involvedOpen, setInvolvedOpen] = useState(false);
   const [selectedEpisodeNumber, setSelectedEpisodeNumber] = useState("03");
   const [teenVoices, setTeenVoices] = useState<TeenVoice[]>(INITIAL_TEEN_VOICES);
 
@@ -56,7 +53,7 @@ export function UnboxedApp() {
 
   return (
     <>
-      <Navbar onOpenInvolved={() => setInvolvedOpen(true)} />
+      <Navbar />
 
       <main id="main-content">
         <HeroSection />
@@ -73,7 +70,6 @@ export function UnboxedApp() {
         />
         <WorkbookSection />
         <CommunitySection />
-        <GetInvolvedBanner onOpenInvolved={() => setInvolvedOpen(true)} />
       </main>
 
       <Footer />
@@ -88,7 +84,6 @@ export function UnboxedApp() {
         onClose={() => setTeenModalOpen(false)}
         onSubmitted={handleTeenVoiceSubmitted}
       />
-      <InvolvedDrawer open={involvedOpen} onClose={() => setInvolvedOpen(false)} />
     </>
   );
 }

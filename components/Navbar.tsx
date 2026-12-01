@@ -3,11 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { NAV_ITEMS } from "@/data/unboxed";
 
-interface NavbarProps {
-  onOpenInvolved: () => void;
-}
-
-export function Navbar({ onOpenInvolved }: NavbarProps) {
+export function Navbar() {
   const headerRef = useRef<HTMLElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLUListElement>(null);
@@ -199,26 +195,8 @@ export function Navbar({ onOpenInvolved }: NavbarProps) {
                 </a>
               </li>
             ))}
-            <li className="menu-cta-item">
-              <button
-                type="button"
-                className="btn btn-primary btn-sm"
-                onClick={() => {
-                  hideMobilePopover();
-                  onOpenInvolved();
-                }}
-              >
-                Get involved
-              </button>
-            </li>
           </ul>
         </nav>
-
-        <div className="header-actions">
-          <button type="button" className="btn btn-primary btn-sm" onClick={onOpenInvolved}>
-            Get involved
-          </button>
-        </div>
       </div>
     </header>
   );

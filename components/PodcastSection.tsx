@@ -125,7 +125,7 @@ export function PodcastSection({
             Conversations beyond the box
           </h2>
           <p className="section-subcopy">
-            Each episode, a woman from a different field shares her experiences, challenges and journey of going beyond expectations.
+            Each episode, a person from a different field shares their experiences, challenges and journey of going beyond expectations.
           </p>
         </div>
 

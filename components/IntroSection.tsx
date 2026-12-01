@@ -15,7 +15,7 @@ export function IntroSection() {
               UNBOXED is a youth-led platform exploring the expectations placed on girls and boys, and how they quietly shape what young people choose to do, be and become.
             </p>
             <p>
-              Founded by Grisha, it started as a passion project: a space to listen to women who went beyond expectations and to hear honest, anonymous voices from teenagers.
+              Founded by Grisha, it started as a passion project: a space to listen to people who went beyond expectations and to hear honest, anonymous voices from teenagers.
             </p>
 
             <aside className="placeholder-note" aria-label="Founder bio placeholder">

@@ -3,7 +3,7 @@ export interface NavItem {
   label: string;
 }
 
-export interface WomanProfile {
+export interface PersonProfile {
   id: "engineer" | "athlete" | "entrepreneur" | "scientist";
   name: string;
   field: string;
@@ -74,25 +74,25 @@ export const NAV_ITEMS: NavItem[] = [
 export const HERO_RIBBON_ITEMS = [
   "Question the box",
   "Youth-led conversations",
-  "Women who stepped out",
+  "People who stepped out",
   "Anonymous teen voices",
   "Free classroom workbooks",
 ];
 
-export const WOMEN_PROFILES: WomanProfile[] = [
+export const PEOPLE_PROFILES: PersonProfile[] = [
   {
     id: "engineer",
     name: "Name Surname",
     field: "Engineer",
     accent: "terracotta",
     summary:
-      "One-line story of the expectation she faced and how she moved past it.",
+      "One-line story of the expectation they faced and how they moved past it.",
     boxHanded:
-      "[Placeholder: Describe the expectation or stereotype she heard growing up — e.g., being told engineering rooms weren't built for her, or being underestimated on her first technical team.]",
+      "[Placeholder: Describe the expectation or stereotype they heard growing up — e.g., being told engineering rooms weren't built for them, or being underestimated on their first technical team.]",
     steppedBeyond:
-      "[Placeholder: Share how she questioned that expectation, what kept her going, and the work she leads today as an engineer.]",
+      "[Placeholder: Share how they questioned that expectation, what kept them going, and the work they lead today as an engineer.]",
     quote:
-      "\"[Placeholder quote from this guest about questioning the box and building her own path.]\"",
+      "\"[Placeholder quote from this guest about questioning the box and building their own path.]\"",
     relatedEpisode: "03",
   },
   {
@@ -101,13 +101,13 @@ export const WOMEN_PROFILES: WomanProfile[] = [
     field: "Athlete",
     accent: "marigold",
     summary:
-      "One-line story of the expectation she faced and how she moved past it.",
+      "One-line story of the expectation they faced and how they moved past it.",
     boxHanded:
-      "[Placeholder: Describe the expectation around strength, body image, or which sports girls are 'supposed' to play.]",
+      "[Placeholder: Describe the expectation around strength, appearance, or which sports young people are 'supposed' to play.]",
     steppedBeyond:
-      "[Placeholder: Share how she claimed space on the field/court/track and redefined what athletic confidence looks like.]",
+      "[Placeholder: Share how they claimed space on the field/court/track and redefined what athletic confidence looks like.]",
     quote:
-      "\"[Placeholder quote from this athlete about backing herself when others doubted her.]\"",
+      "\"[Placeholder quote from this athlete about backing themselves when others doubted them.]\"",
     relatedEpisode: "02",
   },
   {
@@ -116,13 +116,13 @@ export const WOMEN_PROFILES: WomanProfile[] = [
     field: "Entrepreneur",
     accent: "sage",
     summary:
-      "One-line story of the expectation she faced and how she moved past it.",
+      "One-line story of the expectation they faced and how they moved past it.",
     boxHanded:
-      "[Placeholder: Describe the hesitation or bias she encountered when pitching, leading, or starting something from scratch.]",
+      "[Placeholder: Describe the hesitation or bias they encountered when pitching, leading, or starting something from scratch.]",
     steppedBeyond:
-      "[Placeholder: Share how she built her venture on her own terms and what advice she gives teenagers with big ideas.]",
+      "[Placeholder: Share how they built their venture on their own terms and what advice they give teenagers with big ideas.]",
     quote:
-      "\"[Placeholder quote from this founder about taking risks and owning her voice.]\"",
+      "\"[Placeholder quote from this founder about taking risks and owning their voice.]\"",
     relatedEpisode: "01",
   },
   {
@@ -131,11 +131,11 @@ export const WOMEN_PROFILES: WomanProfile[] = [
     field: "Scientist",
     accent: "plum",
     summary:
-      "One-line story of the expectation she faced and how she moved past it.",
+      "One-line story of the expectation they faced and how they moved past it.",
     boxHanded:
       "[Placeholder: Describe the subtle messages about who belongs in labs, research, or STEM leadership.]",
     steppedBeyond:
-      "[Placeholder: Share the curiosity that drove her forward and the discoveries or mentorship she champions today.]",
+      "[Placeholder: Share the curiosity that drove them forward and the discoveries or mentorship they champion today.]",
     quote:
       "\"[Placeholder quote from this scientist about staying curious beyond anyone's labels.]\"",
     relatedEpisode: "03",
@@ -152,7 +152,7 @@ export const PODCAST_EPISODES: PodcastEpisode[] = [
     date: "Date",
     duration: "32 min",
     description:
-      "[Placeholder episode notes: Add a 2-sentence summary of what you and your guest unpacked in Episode 03, including one stereotype she challenged.]",
+      "[Placeholder episode notes: Add a 2-sentence summary of what you and your guest unpacked in Episode 03, including one stereotype they challenged.]",
     audioUrl: "",
     spotifyUrl: "#spotify-placeholder",
     appleUrl: "#apple-podcasts-placeholder",
@@ -182,7 +182,7 @@ export const PODCAST_EPISODES: PodcastEpisode[] = [
     date: "Date",
     duration: "25 min",
     description:
-      "[Placeholder episode notes: Summarize Episode 01 — why this guest was first on UNBOXED and what stepping beyond expectations meant to her.]",
+      "[Placeholder episode notes: Summarize Episode 01 — why this guest was first on UNBOXED and what stepping beyond expectations meant to them.]",
     audioUrl: "",
     spotifyUrl: "#spotify-placeholder",
     appleUrl: "#apple-podcasts-placeholder",
@@ -207,7 +207,7 @@ export const INITIAL_TEEN_VOICES: TeenVoice[] = [
     id: "seed-3",
     topic: "Sports & Appearance",
     meta: "Anonymous · 17",
-    text: "[Placeholder teen voice: \"Hearing women say they felt awkward starting out made me realize confidence isn't something you're born with—you build it.\"]",
+    text: "[Placeholder teen voice: \"Hearing people say they felt awkward starting out made me realize confidence isn't something you're born with—you build it.\"]",
   },
 ];
 
@@ -262,7 +262,7 @@ export const COMMUNITY_PILLARS: CommunityPillar[] = [
     id: "drives",
     title: "Community drives",
     description:
-      "Events and outreach that connect young people with women mentors.",
+      "Events and outreach that connect young people with inspiring mentors.",
   },
   {
     id: "resources",

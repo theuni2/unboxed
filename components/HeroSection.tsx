@@ -51,7 +51,7 @@ export function HeroSection() {
               </div>
               <div>
                 <strong>Podcast &amp; Stories</strong>
-                <span>Women + Teen Voices</span>
+                <span>People + Teen Voices</span>
               </div>
             </div>
             <div className="collage-pill pill-one">Girls &amp; Boys</div>

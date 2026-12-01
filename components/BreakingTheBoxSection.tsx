@@ -1,8 +1,8 @@
-import { WOMEN_PROFILES, type TeenVoice, type WomanProfile } from "@/data/unboxed";
+import { PEOPLE_PROFILES, type PersonProfile, type TeenVoice } from "@/data/unboxed";
 
 interface BreakingTheBoxSectionProps {
   teenVoices: TeenVoice[];
-  onSelectStory: (profile: WomanProfile) => void;
+  onSelectStory: (profile: PersonProfile) => void;
   onOpenTeenModal: () => void;
 }
 
@@ -22,15 +22,15 @@ export function BreakingTheBoxSection({
         <div className="section-header">
           <p className="section-marker">03 BREAKING THE BOX</p>
           <h2 id="breaking-heading" className="section-title">
-            The women who stepped out
+            The people who stepped out
           </h2>
           <p className="section-subcopy">
-            Stories of women from different fields who faced expectations, questioned them and built their own paths.
+            Stories of people from different fields who faced expectations, questioned them and built their own paths.
           </p>
         </div>
 
         <div className="stories-grid">
-          {WOMEN_PROFILES.map((profile) => (
+          {PEOPLE_PROFILES.map((profile) => (
             <article key={profile.id} className={`story-card story-${profile.accent}`}>
               <div className="story-media" aria-hidden="true">
                 <span className="story-field-tag">{profile.field}</span>
@@ -44,7 +44,7 @@ export function BreakingTheBoxSection({
                   className="story-action"
                   onClick={() => onSelectStory(profile)}
                 >
-                  Read her story <span aria-hidden="true">→</span>
+                  Read their story <span aria-hidden="true">→</span>
                 </button>
               </div>
             </article>
@@ -57,7 +57,7 @@ export function BreakingTheBoxSection({
               <span className="callout-badge">100% Anonymous</span>
               <h3>Teen voices, anonymous</h3>
               <p>
-                Alongside the women&apos;s stories, we share anonymous experiences and opinions from teenagers.
+                Alongside people&apos;s stories, we share anonymous experiences and opinions from teenagers.
               </p>
             </div>
             <button type="button" className="btn btn-dark" onClick={onOpenTeenModal}>

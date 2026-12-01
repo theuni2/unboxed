@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
-import type { WomanProfile } from "@/data/unboxed";
+import type { PersonProfile } from "@/data/unboxed";
 import { useDialogBehavior } from "@/lib/useDialogBehavior";
 
 interface StoryModalProps {
-  profile: WomanProfile | null;
+  profile: PersonProfile | null;
   onClose: () => void;
   onJumpToEpisode: (episodeNumber: string) => void;
 }
@@ -76,11 +76,11 @@ export function StoryModal({
 
         <div className="dialog-story-blocks">
           <div className="story-block">
-            <h2>The box she was handed</h2>
+            <h2>The box they were handed</h2>
             <p>{profile?.boxHanded}</p>
           </div>
           <div className="story-block">
-            <h2>How she stepped beyond it</h2>
+            <h2>How they stepped beyond it</h2>
             <p>{profile?.steppedBeyond}</p>
           </div>
         </div>
