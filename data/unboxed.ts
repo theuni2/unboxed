@@ -63,12 +63,13 @@ export const SITE_CONFIG = {
 };
 
 export const NAV_ITEMS: NavItem[] = [
-  { href: "#about", label: "About" },
-  { href: "#vision-mission", label: "Vision & Mission" },
-  { href: "#breaking-the-box", label: "Breaking the Box" },
-  { href: "#podcast", label: "Podcast" },
-  { href: "#workbook", label: "Workbook" },
-  { href: "#community", label: "Community" },
+  { href: "/#about", label: "About" },
+  { href: "/#vision-mission", label: "Vision & Mission" },
+  { href: "/#breaking-the-box", label: "Breaking the Box" },
+  { href: "/blog", label: "Blog" },
+  { href: "/#podcast", label: "Podcast" },
+  { href: "/#workbook", label: "Workbook" },
+  { href: "/#community", label: "Community" },
 ];
 
 export const HERO_RIBBON_ITEMS = [

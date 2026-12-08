@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { PODCAST_EPISODES, type PodcastEpisode } from "@/data/unboxed";
 
@@ -133,7 +134,13 @@ export function PodcastSection({
           <article className="featured-episode" aria-live="polite">
             <div className="featured-top">
               <div className="podcast-artwork" aria-hidden="true">
-                <span className="art-kicker">UNBOXED</span>
+                <Image
+                  src="/images/unboxed-logo.jpg"
+                  alt=""
+                  width={92}
+                  height={92}
+                  className="podcast-artwork-img"
+                />
                 <span className="art-ep">EP {currentEpisode.number}</span>
               </div>
               <div className="featured-info">

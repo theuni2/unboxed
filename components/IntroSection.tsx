@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export function IntroSection() {
   return (
     <section id="about" className="section section-intro" tabIndex={-1} aria-labelledby="about-heading">
@@ -18,36 +20,24 @@ export function IntroSection() {
               Founded by Grisha, it started as a passion project: a space to listen to people who went beyond expectations and to hear honest, anonymous voices from teenagers.
             </p>
 
-            <aside className="placeholder-note" aria-label="Founder bio placeholder">
-              <span className="placeholder-tag">Editable Founder Note</span>
-              <p>[Add a short line about Grisha: age, school or city, and why she started UNBOXED.]</p>
+            <aside className="placeholder-note" aria-label="Founder's note">
+              <span className="placeholder-tag">Founder&apos;s Note</span>
+              <p>
+                Hi, my appellation is Grisha Bhatia, a 13-year-old student at PSG Clifton International School, Gurgaon, and the founder of UNBOXED. I started it to challenge stereotypes, question social norms and inspire change, one conversation at a time. I believe age should never limit our ability to make a difference and create a more equal world.
+              </p>
             </aside>
           </div>
 
           <figure className="founder-portrait">
             <div className="portrait-frame">
-              {/* Swap this placeholder for next/image once Grisha's photo is added to public/images/grisha.jpg */}
-              <div className="portrait-placeholder" role="img" aria-label="Placeholder for photo of Grisha">
-                <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-                  <circle cx="28" cy="21" r="9" stroke="currentColor" strokeWidth="1.8" />
-                  <path
-                    d="M12 45C13.5 36.5 20 32.5 28 32.5C36 32.5 42.5 36.5 44 45"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M40 12L46 6M46 6H41M46 6V11"
-                    stroke="#D95D39"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <span className="portrait-label">Photo of Grisha (replace with image)</span>
-                <span className="portrait-hint">
-                  Recommended: 4:5 vertical portrait in <code>public/images/grisha.jpg</code>
-                </span>
+              <div className="portrait-photo-wrap">
+                <Image
+                  src="/images/grisha.jpg"
+                  alt="Grisha Bhatia, founder of UNBOXED"
+                  width={686}
+                  height={744}
+                  className="portrait-photo"
+                />
               </div>
               <div className="portrait-badge">Founder · UNBOXED</div>
             </div>

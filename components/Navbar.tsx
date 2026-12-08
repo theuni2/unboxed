@@ -1,9 +1,13 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { NAV_ITEMS } from "@/data/unboxed";
 
 export function Navbar() {
+  const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLUListElement>(null);
@@ -74,24 +78,30 @@ export function Navbar() {
     };
   }, []);
 
-  // Scrollspy (scroll-target-group + IntersectionObserver fallback)
+  // Scrollspy on homepage sections
   useEffect(() => {
     const menu = menuRef.current;
-    if (!menu) return;
-    const navLinks = Array.from(menu.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
-    const sections = navLinks
-      .map((link) => {
-        const href = link.getAttribute("href");
-        return href ? document.querySelector<HTMLElement>(href) : null;
-      })
-      .filter((el): el is HTMLElement => Boolean(el));
+    if (!menu || pathname !== "/") return;
 
-    if (!navLinks.length || !sections.length) return;
+    const hashLinks = Array.from(menu.querySelectorAll<HTMLAnchorElement>('a[href*="#"]'));
+    const pairs = hashLinks
+      .map((link) => {
+        const href = link.getAttribute("href") || "";
+        const hashIndex = href.indexOf("#");
+        const hash = hashIndex >= 0 ? href.slice(hashIndex) : "";
+        const section = hash ? document.querySelector<HTMLElement>(hash) : null;
+        return section ? { link, section, hash } : null;
+      })
+      .filter((item): item is { link: HTMLAnchorElement; section: HTMLElement; hash: string } =>
+        Boolean(item)
+      );
+
+    if (!pairs.length) return;
 
     if (CSS.supports("scroll-target-group: auto")) {
       const syncAriaCurrent = () => {
         const currentLink = menu.querySelector("a:target-current");
-        navLinks.forEach((link) => {
+        pairs.forEach(({ link }) => {
           link.setAttribute("aria-current", link === currentLink ? "true" : "false");
         });
       };
@@ -105,8 +115,8 @@ export function Navbar() {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           const id = entry.target.getAttribute("id");
-          navLinks.forEach((link) => {
-            const isActive = link.getAttribute("href") === `#${id}`;
+          pairs.forEach(({ link, hash }) => {
+            const isActive = hash === `#${id}`;
             link.classList.toggle("target-current", isActive);
             link.setAttribute("aria-current", isActive ? "true" : "false");
           });
@@ -114,9 +124,9 @@ export function Navbar() {
       },
       { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
     );
-    sections.forEach((section) => observer.observe(section));
+    pairs.forEach(({ section }) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   const hideMobilePopover = () => {
     const header = headerRef.current;
@@ -133,35 +143,19 @@ export function Navbar() {
   return (
     <header ref={headerRef} className="site-header" id="site-header">
       <div ref={innerRef} className="header-inner">
-        <a className="site-logo" href="#top" aria-label="UNBOXED home">
+        <Link className="site-logo" href="/" aria-label="UNBOXED home">
           <span className="logo-mark" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-              <path
-                d="M5 10V23H18"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M5 10L11 5H23V17"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeDasharray="3 2.5"
-              />
-              <path
-                d="M13 15L23 5M23 5H17M23 5V11"
-                stroke="#D95D39"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <Image
+              src="/images/unboxed-logo.jpg"
+              alt=""
+              width={40}
+              height={40}
+              className="logo-badge-img"
+              priority
+            />
           </span>
           <span className="logo-wordmark">UNBOXED</span>
-        </a>
+        </Link>
 
         <nav className="site-nav" aria-label="Primary">
           <button
@@ -188,13 +182,26 @@ export function Navbar() {
             className="site-menu"
             {...({ popover: "auto" } as Record<string, string>)}
           >
-            {NAV_ITEMS.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} onClick={hideMobilePopover}>
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const isBlogRoute = item.href === "/blog" && pathname.startsWith("/blog");
+              const resolvedHref =
+                pathname === "/" && item.href.startsWith("/#")
+                  ? item.href.slice(1)
+                  : item.href;
+
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={resolvedHref}
+                    className={isBlogRoute ? "target-current" : undefined}
+                    aria-current={isBlogRoute ? "page" : undefined}
+                    onClick={hideMobilePopover}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
       </div>

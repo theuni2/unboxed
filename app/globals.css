@@ -257,6 +257,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid rgba(115, 82, 117, 0.35);
+  background: #141215;
+  box-shadow: 0 2px 10px rgba(29, 25, 23, 0.14);
+}
+
+.logo-badge-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
 }
 
 .site-nav {
@@ -764,40 +778,20 @@
   box-shadow: var(--shadow-soft);
 }
 
-.portrait-placeholder {
+.portrait-photo-wrap {
   inline-size: 100%;
   block-size: 100%;
   border-radius: 1.4rem 0.65rem 1.6rem 0.85rem;
-  background:
-    radial-gradient(circle at 20% 20%, var(--marigold-soft), transparent 55%),
-    radial-gradient(circle at 80% 80%, var(--terracotta-soft), transparent 55%),
-    var(--bg-warm);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.85rem;
-  padding: 1.5rem;
-  text-align: center;
-  color: var(--ink-muted);
+  overflow: hidden;
+  background: var(--bg-warm);
 }
 
-.portrait-label {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.portrait-hint {
-  font-size: 0.84rem;
-  color: var(--ink-soft);
-}
-
-.portrait-hint code {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.8em;
-  background: rgba(29, 25, 23, 0.06);
-  padding: 0.1rem 0.35rem;
-  border-radius: 4px;
+.portrait-photo {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
 }
 
 .portrait-badge {
@@ -1183,28 +1177,34 @@
 }
 
 .podcast-artwork {
-  inline-size: 5.5rem;
-  block-size: 5.5rem;
+  position: relative;
+  inline-size: 5.75rem;
+  block-size: 5.75rem;
   border-radius: 1rem 1.5rem 1rem 1.25rem;
-  background: linear-gradient(135deg, var(--terracotta), var(--marigold));
-  color: var(--ink);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 0.75rem;
-  font-weight: 700;
+  background: #141215;
+  border: 1px solid rgba(214, 180, 232, 0.35);
+  overflow: hidden;
   flex-shrink: 0;
 }
 
-.art-kicker {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
+.podcast-artwork-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
 }
 
 .art-ep {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 1.25rem;
+  position: absolute;
+  inset-block-end: 0.35rem;
+  inset-inline-end: 0.35rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--radius-pill);
+  background: rgba(29, 25, 23, 0.88);
+  border: 1px solid rgba(229, 163, 36, 0.5);
+  color: var(--marigold);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
 }
 
 .featured-badge {
@@ -1563,11 +1563,26 @@
   }
 }
 
+.footer-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.footer-logo-badge {
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(214, 180, 232, 0.35);
+  flex-shrink: 0;
+}
+
 .footer-logo {
   font-family: var(--font-display), Georgia, serif;
   font-size: 1.6rem;
   font-weight: 700;
-  margin-block-end: 0.4rem;
+  margin-block-end: 0.25rem;
 }
 
 .footer-tagline {
@@ -1863,4 +1878,353 @@ dialog::backdrop {
 
 :is(input, textarea):user-valid {
   border-color: var(--sage);
+}
+
+/* ==========================================================================
+   The UNBOXED Blog (Homepage Section, /blog & /blog/[slug])
+   ========================================================================== */
+.section-blog {
+  background: var(--bg-warm);
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-block-end: clamp(2rem, 4vw, 3rem);
+}
+
+.section-header-row .section-header {
+  margin-block-end: 0;
+}
+
+.blog-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+@media (min-width: 46rem) {
+  .blog-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* When there is an odd number of blog posts (e.g. 5), span the lead post cleanly across both columns */
+  .blog-cards-grid .blog-card:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    align-items: stretch;
+  }
+
+  .blog-cards-grid .blog-card:first-child:nth-last-child(odd) .blog-card-media {
+    aspect-ratio: auto;
+    min-block-size: 20rem;
+  }
+
+  .blog-cards-grid .blog-card:first-child:nth-last-child(odd) .blog-card-body {
+    justify-content: center;
+    padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+}
+
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+.blog-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #2c2521;
+}
+
+.blog-card-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.is-archival-crop {
+  object-position: 54% 18%;
+  transform: scale(1.18);
+}
+
+.blog-category-pill {
+  position: absolute;
+  inset-block-start: 1.15rem;
+  inset-inline-start: 1.15rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 253, 249, 0.94);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+}
+
+.blog-card-body {
+  padding: clamp(1.45rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.75rem;
+}
+
+.blog-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--terracotta-dark);
+}
+
+.blog-card-title {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  line-height: 1.18;
+  font-weight: 600;
+}
+
+.blog-card-title a {
+  text-decoration: none;
+}
+
+.blog-card-title a:hover {
+  color: var(--terracotta-dark);
+}
+
+.blog-card-subtitle {
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: 1.04rem;
+  line-height: 1.42;
+  color: var(--ink);
+}
+
+.blog-card-excerpt {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.blog-card-footer {
+  padding-block-start: 0.35rem;
+}
+
+/* Blog Index & Article Pages */
+.blog-page-main {
+  min-block-size: 70dvh;
+}
+
+.blog-breadcrumb {
+  margin-block-end: 1.75rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 44px;
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--terracotta-dark);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.blog-index-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.blog-article-container {
+  max-inline-size: 56rem;
+}
+
+.article-header {
+  display: grid;
+  gap: 0.9rem;
+  margin-block-end: 2.25rem;
+}
+
+.article-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.article-read-meta {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.article-title {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.15rem, 5vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.article-subtitle {
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.18rem, 2.2vw, 1.45rem);
+  line-height: 1.42;
+  color: var(--ink-muted);
+  max-inline-size: 44rem;
+}
+
+.article-hero-grid {
+  display: grid;
+  gap: 1.75rem;
+  align-items: start;
+  margin-block-end: 2.75rem;
+}
+
+@media (min-width: 48rem) {
+  .article-hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+.article-portrait-figure {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.article-portrait-frame {
+  padding: 0.75rem;
+  border-radius: 1.75rem 1rem 2rem 1.25rem;
+  border: 1.5px dashed var(--border-dashed);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-soft);
+}
+
+.article-portrait-wrap {
+  aspect-ratio: 4 / 3;
+  border-radius: 1.25rem 0.65rem 1.5rem 0.85rem;
+  overflow: hidden;
+  background: #2c2521;
+}
+
+.article-portrait-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.article-portrait-img.is-archival-crop {
+  object-position: 54% 18%;
+  transform: scale(1.18);
+}
+
+.article-caption {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  padding-inline: 0.25rem;
+}
+
+.article-facts-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.article-facts-list {
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.article-fact-row {
+  padding-block-end: 0.75rem;
+  border-block-end: 1px dashed var(--border-subtle);
+}
+
+.article-fact-row:last-child {
+  padding-block-end: 0;
+  border-block-end: 0;
+}
+
+.article-fact-row dt {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--terracotta-dark);
+  margin-block-end: 0.2rem;
+}
+
+.article-fact-row dd {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.article-body {
+  display: grid;
+  gap: 1.35rem;
+  max-inline-size: 46rem;
+  font-size: 1.07rem;
+  line-height: 1.78;
+  color: var(--ink-muted);
+}
+
+.article-lead {
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+.article-pullquote {
+  margin-block: 0.65rem;
+  padding: 1.35rem 1.65rem;
+  border-inline-start: 4px solid var(--terracotta);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--bg-warm);
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.18rem, 2.2vw, 1.42rem);
+  line-height: 1.48;
+  color: var(--ink);
 }

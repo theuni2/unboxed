@@ -7,6 +7,7 @@ import { HeroSection } from "./HeroSection";
 import { IntroSection } from "./IntroSection";
 import { VisionMissionSection } from "./VisionMissionSection";
 import { BreakingTheBoxSection } from "./BreakingTheBoxSection";
+import { BlogSection } from "./BlogSection";
 import { PodcastSection } from "./PodcastSection";
 import { WorkbookSection } from "./WorkbookSection";
 import { CommunitySection } from "./CommunitySection";
@@ -64,6 +65,7 @@ export function UnboxedApp() {
           onSelectStory={(profile) => setActiveStory(profile)}
           onOpenTeenModal={() => setTeenModalOpen(true)}
         />
+        <BlogSection />
         <PodcastSection
           selectedEpisodeNumber={selectedEpisodeNumber}
           onSelectEpisode={setSelectedEpisodeNumber}
