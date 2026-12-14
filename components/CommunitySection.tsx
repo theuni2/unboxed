@@ -10,7 +10,7 @@ function PillarIcon({ id }: { id: CommunityPillar["id"] }) {
           strokeWidth="1.8"
           strokeLinecap="round"
         />
-        <path d="M8 9H15M8 13H13" stroke="#D95D39" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M8 9H15M8 13H13" stroke="var(--accent-primary)" strokeWidth="1.8" strokeLinecap="round" />
       </svg>
     );
   }
@@ -18,7 +18,7 @@ function PillarIcon({ id }: { id: CommunityPillar["id"] }) {
     return (
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
         <circle cx="9" cy="8.5" r="3" stroke="currentColor" strokeWidth="1.8" />
-        <circle cx="16.5" cy="9.5" r="2.5" stroke="#D95D39" strokeWidth="1.8" />
+        <circle cx="16.5" cy="9.5" r="2.5" stroke="var(--accent-primary)" strokeWidth="1.8" />
         <path
           d="M3.5 19C4.2 15.6 6.4 14 9 14C11.6 14 13.8 15.6 14.5 19"
           stroke="currentColor"
@@ -27,7 +27,7 @@ function PillarIcon({ id }: { id: CommunityPillar["id"] }) {
         />
         <path
           d="M14.5 15C16.8 14.8 19.2 16 20 19"
-          stroke="#D95D39"
+          stroke="var(--accent-primary)"
           strokeWidth="1.8"
           strokeLinecap="round"
         />
