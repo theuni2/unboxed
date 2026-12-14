@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { INITIAL_TEEN_VOICES, type PersonProfile, type TeenVoice } from "@/data/unboxed";
+import { LATEST_EPISODE_NUMBER, type TeenVoice } from "@/data/unboxed";
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
 import { IntroSection } from "./IntroSection";
@@ -12,25 +12,23 @@ import { PodcastSection } from "./PodcastSection";
 import { WorkbookSection } from "./WorkbookSection";
 import { CommunitySection } from "./CommunitySection";
 import { Footer } from "./Footer";
-import { StoryModal } from "./StoryModal";
 import { TeenVoiceModal } from "./TeenVoiceModal";
 
 const STORAGE_KEY = "unboxed_teen_voices_v1";
 
 export function UnboxedApp() {
-  const [activeStory, setActiveStory] = useState<PersonProfile | null>(null);
   const [teenModalOpen, setTeenModalOpen] = useState(false);
-  const [selectedEpisodeNumber, setSelectedEpisodeNumber] = useState("03");
-  const [teenVoices, setTeenVoices] = useState<TeenVoice[]>(INITIAL_TEEN_VOICES);
+  const [selectedEpisodeNumber, setSelectedEpisodeNumber] = useState(LATEST_EPISODE_NUMBER);
+  const [teenVoices, setTeenVoices] = useState<TeenVoice[]>([]);
 
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
       if (Array.isArray(saved) && saved.length > 0) {
-        setTeenVoices([...saved, ...INITIAL_TEEN_VOICES].slice(0, 6));
+        setTeenVoices(saved.slice(0, 6));
       }
     } catch {
-      // Keep initial voices if localStorage is restricted
+      // Show no saved voices if localStorage is restricted
     }
   }, []);
 
@@ -46,12 +44,6 @@ export function UnboxedApp() {
     });
   };
 
-  const handleJumpToEpisode = (episodeNumber: string) => {
-    setSelectedEpisodeNumber(episodeNumber);
-    setActiveStory(null);
-    document.getElementById("podcast")?.scrollIntoView();
-  };
-
   return (
     <>
       <Navbar />
@@ -62,7 +54,6 @@ export function UnboxedApp() {
         <VisionMissionSection />
         <BreakingTheBoxSection
           teenVoices={teenVoices}
-          onSelectStory={(profile) => setActiveStory(profile)}
           onOpenTeenModal={() => setTeenModalOpen(true)}
         />
         <BlogSection />
@@ -76,11 +67,6 @@ export function UnboxedApp() {
 
       <Footer />
 
-      <StoryModal
-        profile={activeStory}
-        onClose={() => setActiveStory(null)}
-        onJumpToEpisode={handleJumpToEpisode}
-      />
       <TeenVoiceModal
         open={teenModalOpen}
         onClose={() => setTeenModalOpen(false)}

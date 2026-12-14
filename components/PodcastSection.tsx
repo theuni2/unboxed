@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { PODCAST_EPISODES, type PodcastEpisode } from "@/data/unboxed";
+import { LATEST_EPISODE_NUMBER, PODCAST_EPISODES, type PodcastEpisode } from "@/data/unboxed";
 
 interface PodcastSectionProps {
   selectedEpisodeNumber: string;
@@ -112,6 +112,9 @@ export function PodcastSection({
       ? `Playing demo timer · Ep ${currentEpisode.number}`
       : `Episode ${currentEpisode.number} preview (add audio URL in data/unboxed.ts)`;
 
+  // Published episodes only show platforms they are really available on.
+  const showLink = (url: string) => !currentEpisode.youtubeId || !url.startsWith("#");
+
   return (
     <section
       id="podcast"
@@ -121,7 +124,7 @@ export function PodcastSection({
     >
       <div className="container-shell">
         <div className="section-header">
-          <p className="section-marker">04 PODCAST</p>
+          <p className="section-marker">03 PODCAST</p>
           <h2 id="podcast-heading" className="section-title">
             Conversations beyond the box
           </h2>
@@ -145,7 +148,7 @@ export function PodcastSection({
               </div>
               <div className="featured-info">
                 <span className="featured-badge">
-                  {currentEpisode.number === "03"
+                  {currentEpisode.number === LATEST_EPISODE_NUMBER
                     ? "Latest Episode"
                     : `Episode ${currentEpisode.number}`}
                 </span>
@@ -159,54 +162,73 @@ export function PodcastSection({
 
             <p className="featured-desc">{currentEpisode.description}</p>
 
-            <div className="audio-player" aria-label="Episode audio preview">
-              <button
-                type="button"
-                className="play-toggle"
-                aria-pressed={isPlaying}
-                aria-label={isPlaying ? "Pause episode preview" : "Play episode preview"}
-                onClick={togglePlay}
-              >
-                <svg className="icon-play" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="M6.5 4.5L15.5 10L6.5 15.5V4.5Z" fill="currentColor" />
-                </svg>
-                <svg className="icon-pause" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <rect x="5.5" y="4.5" width="3" height="11" rx="1" fill="currentColor" />
-                  <rect x="11.5" y="4.5" width="3" height="11" rx="1" fill="currentColor" />
-                </svg>
-              </button>
-              <div className="player-track">
-                <div className="player-labels">
-                  <span>{statusLabel}</span>
-                  <span>
-                    {formatTime(currentTime)} / {formatTime(duration)}
-                  </span>
+            {currentEpisode.youtubeId ? (
+              <iframe
+                key={currentEpisode.youtubeId}
+                className="episode-video"
+                src={`https://www.youtube.com/embed/${currentEpisode.youtubeId}`}
+                title={`${currentEpisode.title} with ${currentEpisode.guest} (YouTube video)`}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            ) : (
+              <div className="audio-player" aria-label="Episode audio preview">
+                <button
+                  type="button"
+                  className="play-toggle"
+                  aria-pressed={isPlaying}
+                  aria-label={isPlaying ? "Pause episode preview" : "Play episode preview"}
+                  onClick={togglePlay}
+                >
+                  <svg className="icon-play" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M6.5 4.5L15.5 10L6.5 15.5V4.5Z" fill="currentColor" />
+                  </svg>
+                  <svg className="icon-pause" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <rect x="5.5" y="4.5" width="3" height="11" rx="1" fill="currentColor" />
+                    <rect x="11.5" y="4.5" width="3" height="11" rx="1" fill="currentColor" />
+                  </svg>
+                </button>
+                <div className="player-track">
+                  <div className="player-labels">
+                    <span>{statusLabel}</span>
+                    <span>
+                      {formatTime(currentTime)} / {formatTime(duration)}
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    className="player-scrubber"
+                    min={0}
+                    max={100}
+                    value={progressPct}
+                    onChange={(e) => handleScrub(Number(e.target.value))}
+                    aria-label="Audio preview progress"
+                  />
                 </div>
-                <input
-                  type="range"
-                  className="player-scrubber"
-                  min={0}
-                  max={100}
-                  value={progressPct}
-                  onChange={(e) => handleScrub(Number(e.target.value))}
-                  aria-label="Audio preview progress"
-                />
               </div>
-            </div>
+            )}
 
             <div className="platform-links" aria-label="Listen on podcast platforms">
-              <a className="platform-pill" href={currentEpisode.spotifyUrl}>
-                <span className="platform-dot spotify" aria-hidden="true" />
-                Spotify
-              </a>
-              <a className="platform-pill" href={currentEpisode.appleUrl}>
-                <span className="platform-dot apple" aria-hidden="true" />
-                Apple Podcasts
-              </a>
-              <a className="platform-pill" href={currentEpisode.youtubeUrl}>
-                <span className="platform-dot youtube" aria-hidden="true" />
-                YouTube
-              </a>
+              {showLink(currentEpisode.spotifyUrl) && (
+                <a className="platform-pill" href={currentEpisode.spotifyUrl}>
+                  <span className="platform-dot spotify" aria-hidden="true" />
+                  Spotify
+                </a>
+              )}
+              {showLink(currentEpisode.appleUrl) && (
+                <a className="platform-pill" href={currentEpisode.appleUrl}>
+                  <span className="platform-dot apple" aria-hidden="true" />
+                  Apple Podcasts
+                </a>
+              )}
+              {showLink(currentEpisode.youtubeUrl) && (
+                <a className="platform-pill" href={currentEpisode.youtubeUrl}>
+                  <span className="platform-dot youtube" aria-hidden="true" />
+                  YouTube
+                </a>
+              )}
             </div>
           </article>
 

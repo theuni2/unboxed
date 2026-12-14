@@ -10,7 +10,7 @@ export function WorkbookSection() {
     >
       <div className="container-shell">
         <div className="section-header">
-          <p className="section-marker">05 WORKSHEETS &amp; WORKBOOK</p>
+          <p className="section-marker">04 WORKSHEETS &amp; WORKBOOK</p>
           <h2 id="workbook-heading" className="section-title">
             Tools to recognise and question stereotypes
           </h2>

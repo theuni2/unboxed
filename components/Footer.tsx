@@ -22,8 +22,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="footer-links">
-          <h3>Explore</h3>
+        <nav className="footer-links" aria-label="Footer">
           <ul>
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
@@ -31,23 +30,7 @@ export function Footer() {
               </li>
             ))}
           </ul>
-        </div>
-
-        <div className="footer-contact">
-          <h3>Connect</h3>
-          <ul>
-            <li>
-              <span>Instagram:</span>
-              <a href={SITE_CONFIG.instagramUrl} target="_blank" rel="noopener noreferrer">
-                {SITE_CONFIG.instagramHandle}
-              </a>
-            </li>
-            <li>
-              <span>Email:</span>
-              <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>
-            </li>
-          </ul>
-        </div>
+        </nav>
       </div>
 
       <div className="container-shell footer-bottom">

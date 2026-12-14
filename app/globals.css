@@ -720,7 +720,6 @@
     }
 
     .vm-panel,
-    .story-card,
     .resource-card,
     .pillar-card,
     .teen-voices-callout {
@@ -928,68 +927,6 @@
   background: var(--bg-primary);
 }
 
-.stories-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin-block-end: 3rem;
-}
-
-@media (min-width: 38rem) {
-  .stories-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 66rem) {
-  .stories-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.story-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-plum);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--shadow-soft);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .story-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lift);
-    border-color: var(--border-lavender);
-  }
-}
-
-.story-media {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  border-block-end: 1px solid var(--border-subtle);
-}
-
-/* Monochrome dark-plum & subtle lavender surface variants (no rainbow colors) */
-.story-terracotta .story-media {
-  background: #27222b;
-}
-.story-marigold .story-media {
-  background: #252029;
-}
-.story-sage .story-media {
-  background: #28232d;
-}
-.story-plum .story-media {
-  background: #2a2430;
-}
-
 .story-field-tag {
   align-self: flex-start;
   padding: 0.3rem 0.78rem;
@@ -1002,33 +939,6 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--accent-secondary);
-}
-
-.story-photo-note {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  font-style: italic;
-}
-
-.story-body {
-  padding: 1.35rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: 0.6rem;
-}
-
-.story-name {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.story-summary {
-  color: var(--text-muted);
-  font-size: 0.94rem;
-  flex: 1;
 }
 
 .story-action {
@@ -1071,6 +981,12 @@
   border-block-end: 1px solid var(--border-plum);
 }
 
+/* No divider when there are no stories listed below the header */
+.teen-callout-header:last-child {
+  padding-block-end: 0;
+  border-block-end: 0;
+}
+
 .callout-badge {
   display: inline-block;
   padding: 0.25rem 0.7rem;
@@ -1086,7 +1002,7 @@
   margin-block-end: 0.5rem;
 }
 
-.teen-callout-copy h3 {
+.teen-callout-copy h2 {
   font-family: var(--font-display), Georgia, serif;
   font-size: clamp(1.45rem, 2.6vw, 1.85rem);
   color: var(--text-primary);
@@ -1258,6 +1174,15 @@
 .featured-desc {
   color: var(--text-muted);
   font-size: 0.98rem;
+}
+
+.episode-video {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
 }
 
 .audio-player {
@@ -1602,15 +1527,18 @@
 }
 
 .footer-grid {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 2rem;
   padding-block-end: 2.5rem;
   border-block-end: 1px solid var(--border-plum);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 64rem) {
   .footer-grid {
-    grid-template-columns: 1.4fr 1fr 1fr;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
 }
 
@@ -1642,39 +1570,26 @@
   font-style: italic;
 }
 
-.footer-links h3,
-.footer-contact h3 {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-block-end: 0.85rem;
+.footer-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.6rem;
 }
 
-.footer-links ul,
-.footer-contact ul {
-  display: grid;
-  gap: 0.55rem;
-}
-
-.footer-links a,
-.footer-contact a {
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-size: 0.96rem;
   text-decoration: none;
   color: var(--text-primary);
   transition: color 0.16s ease;
 }
 
-.footer-links a:hover,
-.footer-contact a:hover {
+.footer-links a:hover {
   color: var(--accent-secondary);
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-
-.footer-contact li span {
-  color: var(--text-muted);
-  margin-inline-end: 0.35rem;
 }
 
 .footer-bottom {
@@ -1766,37 +1681,6 @@ dialog::backdrop {
 
 .dialog-intro {
   color: var(--text-muted);
-}
-
-.dialog-quote {
-  font-family: var(--font-display), Georgia, serif;
-  font-style: italic;
-  font-size: 1.15rem;
-  line-height: 1.45;
-  padding: 1rem 1.25rem;
-  border-inline-start: 3px solid var(--accent-primary);
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
-
-.dialog-story-blocks {
-  display: grid;
-  gap: 1rem;
-}
-
-.story-block h2 {
-  font-size: 0.92rem;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent-primary);
-  margin-block-end: 0.35rem;
-}
-
-.story-block p {
-  color: var(--text-muted);
-  font-size: 0.96rem;
 }
 
 .dialog-footer {

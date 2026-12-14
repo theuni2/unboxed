@@ -56,7 +56,7 @@ export function CommunitySection() {
     >
       <div className="container-shell">
         <div className="section-header">
-          <p className="section-marker">06 COMMUNITY SERVICE</p>
+          <p className="section-marker">05 COMMUNITY SERVICE</p>
           <h2 id="community-heading" className="section-title">
             Taking it beyond the screen
           </h2>

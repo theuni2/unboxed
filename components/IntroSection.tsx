@@ -23,7 +23,7 @@ export function IntroSection() {
             <aside className="placeholder-note" aria-label="Founder's note">
               <span className="placeholder-tag">Founder&apos;s Note</span>
               <p>
-                Hi, my appellation is Grisha Bhatia, a 13-year-old student at PSG Clifton International School, Gurgaon, and the founder of UNBOXED. I started it to challenge stereotypes, question social norms and inspire change, one conversation at a time. I believe age should never limit our ability to make a difference and create a more equal world.
+                Hi, my name is Grisha Bhatia, a 13-year-old student at PSG Clifton International School, Gurgaon, and the founder of UNBOXED. I started it to challenge stereotypes, question social norms and inspire change, one conversation at a time. I believe age should never limit our ability to make a difference and create a more equal world.
               </p>
             </aside>
           </div>
