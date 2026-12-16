@@ -91,13 +91,16 @@ export const LATEST_EPISODE_NUMBER = (
   PODCAST_EPISODES.find((ep) => ep.youtubeId || ep.audioUrl) ?? PODCAST_EPISODES[0]
 ).number;
 
+/** While false, the Workbook section shows "Coming soon" instead of the downloads below. */
+export const WORKBOOK_READY: boolean = false;
+
 export const WORKBOOK_RESOURCES: WorkbookResource[] = [
   {
     type: "WORKBOOK",
     title: "The UNBOXED Workbook",
     description:
       "A full guided journey: spot stereotypes, question them, define your own path.",
-    meta: "Printable PDF · Replace file in public/downloads/",
+    meta: "Printable PDF",
     href: "/downloads/unboxed-workbook.pdf",
     downloadName: "The-UNBOXED-Workbook.pdf",
     featured: true,

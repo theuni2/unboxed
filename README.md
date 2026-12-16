@@ -23,5 +23,6 @@ Open `http://localhost:3000`.
 - **Profiles, episodes, handles & copy config:** Edit `data/unboxed.ts`
 - **Founder photo:** Add `public/images/grisha.jpg` and replace the portrait placeholder in `components/IntroSection.tsx`
 - **Podcast audio:** Add audio files to `public/audio/` and set `audioUrl` in `data/unboxed.ts`
-- **Printable PDFs:** Replace the 4 placeholder PDFs in `public/downloads/`
+- **New podcast episode:** In `data/unboxed.ts`, copy the existing block in `PODCAST_EPISODES`, paste it **above** the others (newest first), and change the details. Give it a new `number`; `youtubeId` is the part after `watch?v=` in the YouTube link
+- **Printable PDFs:** Replace the 4 placeholder PDFs in `public/downloads/`, then set `WORKBOOK_READY` to `true` in `data/unboxed.ts` (until then the section shows "Coming soon")
 - **Anonymous teen voices:** Connect `app/api/teen-voices/route.ts` to your database or moderation queue
