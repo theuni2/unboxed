@@ -1014,6 +1014,17 @@
   max-inline-size: 38rem;
 }
 
+.teen-coming-soon {
+  padding: 0.7rem 1.4rem;
+  border: 1.5px dashed var(--border-plum);
+  border-radius: var(--radius-pill);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+
 .teen-wall {
   padding-block-start: 1.35rem;
 }

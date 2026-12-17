@@ -1,4 +1,4 @@
-import type { TeenVoice } from "@/data/unboxed";
+import { TEEN_VOICES_READY, type TeenVoice } from "@/data/unboxed";
 
 interface BreakingTheBoxSectionProps {
   teenVoices: TeenVoice[];
@@ -26,9 +26,13 @@ export function BreakingTheBoxSection({
                 Alongside people&apos;s stories, we share anonymous experiences and opinions from teenagers.
               </p>
             </div>
-            <button type="button" className="btn btn-dark" onClick={onOpenTeenModal}>
-              Share yours <span aria-hidden="true">→</span>
-            </button>
+            {TEEN_VOICES_READY ? (
+              <button type="button" className="btn btn-dark" onClick={onOpenTeenModal}>
+                Share yours <span aria-hidden="true">→</span>
+              </button>
+            ) : (
+              <p className="teen-coming-soon">Coming soon</p>
+            )}
           </div>
 
           {teenVoices.length > 0 && (

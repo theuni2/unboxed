@@ -91,6 +91,9 @@ export const LATEST_EPISODE_NUMBER = (
   PODCAST_EPISODES.find((ep) => ep.youtubeId || ep.audioUrl) ?? PODCAST_EPISODES[0]
 ).number;
 
+/** While false, the Teen Voices callout shows "Coming soon" instead of the "Share yours" button. */
+export const TEEN_VOICES_READY: boolean = false;
+
 /** While false, the Workbook section shows "Coming soon" instead of the downloads below. */
 export const WORKBOOK_READY: boolean = false;
 
